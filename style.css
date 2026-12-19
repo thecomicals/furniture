@@ -1,0 +1,1116 @@
+
+/* ==========================================
+   THE COMICALS - MAIN STYLESHEET
+========================================== */
+
+/* ---------- FONTS ---------- */
+
+@font-face {
+    font-family: "Bouncy";
+    src: url("fonts/Bouncy.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap');
+
+
+/* ---------- BRAND COLOURS ---------- */
+
+:root {
+    --comic-vermilion: #E34B35;
+    --vintage-ochre: #D5AD65;
+    --ink-slate: #343A40;
+    --olive-moss: #78805A;
+    --clay-sand: #C9A98B;
+    --warm-walnut: #6B4938;
+    --retro-denim-blue: #557A9A;
+    --comic-paper-white: #EAE0CB;
+    --crisp-chalk-white: #FFFFFF;
+
+    --heading-font: "Bouncy", sans-serif;
+    --body-font: "Archivo", sans-serif;
+
+    --card-radius: 18px;
+    --soft-shadow: 0 12px 35px rgba(52, 58, 64, 0.09);
+}
+
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--comic-paper-white);
+    color: var(--ink-slate);
+    font-family: var(--body-font);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.container {
+    width: min(1180px, calc(100% - 40px));
+    margin: auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+
+/* ---------- TYPOGRAPHY ---------- */
+
+h1,
+h2,
+h3,
+.display {
+    font-family: var(--heading-font);
+    font-weight: normal;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 4.5vw, 4.3rem);
+}
+
+h3 {
+    font-size: 1.65rem;
+}
+
+p {
+    font-family: var(--body-font);
+}
+
+.highlight {
+    color: var(--comic-vermilion);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--comic-vermilion);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(234, 224, 203, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(52, 58, 64, 0.12);
+}
+
+.nav-wrap {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+}
+
+.brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 0.88rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background: var(--comic-vermilion);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.current-page::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--ink-slate);
+    background: transparent;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 50px;
+    background: var(--comic-vermilion);
+    color: var(--crisp-chalk-white);
+    font-size: 0.9rem;
+    font-weight: 800;
+    border: 2px solid var(--comic-vermilion);
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--warm-walnut);
+    border-color: var(--warm-walnut);
+    transform: translateY(-3px);
+}
+
+.btn-light {
+    background: var(--comic-paper-white);
+    border-color: var(--comic-paper-white);
+    color: var(--ink-slate);
+}
+
+.btn-light:hover {
+    background: var(--vintage-ochre);
+    border-color: var(--vintage-ochre);
+    color: var(--ink-slate);
+}
+
+.nav-cta {
+    background: var(--ink-slate);
+    color: var(--crisp-chalk-white);
+    padding: 11px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.nav-cta:hover {
+    background: var(--comic-vermilion);
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--comic-vermilion);
+    font-weight: 800;
+    font-size: 0.9rem;
+    transition: 0.25s;
+}
+
+.text-link:hover {
+    transform: translateX(5px);
+}
+
+
+/* ---------- HERO ---------- */
+
+.hero {
+    padding: 75px 0;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-content h1 {
+    margin-bottom: 22px;
+}
+
+.hero-content p {
+    max-width: 550px;
+    margin-bottom: 28px;
+    font-size: 1.05rem;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.hero-image {
+    position: relative;
+    min-height: 420px;
+    display: grid;
+    place-items: center;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    aspect-ratio: 1;
+    background: var(--vintage-ochre);
+    border-radius: 46% 54% 65% 35% / 43% 42% 58% 57%;
+    transform: rotate(-9deg);
+}
+
+.hero-image img {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    object-fit: contain;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-sticker {
+    position: absolute;
+    right: 0;
+    bottom: 25px;
+    background: var(--comic-vermilion);
+    color: var(--crisp-chalk-white);
+    padding: 13px 18px;
+    font-family: var(--heading-font);
+    transform: rotate(-7deg);
+    border: 2px solid var(--ink-slate);
+}
+
+.image-placeholder {
+    display: none;
+    min-height: 240px;
+    width: 100%;
+    place-items: center;
+    text-align: center;
+    padding: 30px;
+    background: var(--clay-sand);
+    color: var(--ink-slate);
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+}
+
+
+/* ---------- MOVING TICKER ---------- */
+
+.ticker {
+    background: var(--ink-slate);
+    color: var(--comic-paper-white);
+    overflow: hidden;
+    padding: 15px 0;
+    white-space: nowrap;
+}
+
+.ticker-track {
+    display: inline-block;
+    font-family: var(--heading-font);
+    font-size: 1.4rem;
+    animation: marquee 24s linear infinite;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* ---------- INTRODUCTION ---------- */
+
+.intro-section {
+    background: var(--crisp-chalk-white);
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.intro-copy p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+
+/* ---------- SECTION HEADINGS ---------- */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 38px;
+}
+
+.section-heading p {
+    max-width: 550px;
+    margin-top: 10px;
+}
+
+
+/* ---------- CATEGORY GRID ---------- */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.category-card,
+.product-card {
+    background: var(--crisp-chalk-white);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: var(--soft-shadow);
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.category-card:hover,
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(52, 58, 64, 0.15);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--clay-sand);
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.category-card:hover img,
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: rgba(52, 58, 64, 0.75);
+    font-size: 0.88rem;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--comic-vermilion);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+
+/* ---------- DESIGN STYLES ---------- */
+
+.styles-section {
+    background: var(--clay-sand);
+}
+
+.style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.style-card {
+    min-height: 270px;
+    padding: 26px;
+    border-radius: var(--card-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    position: relative;
+    overflow: hidden;
+    transition: 0.35s;
+}
+
+.style-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+}
+
+.style-card h3 {
+    font-size: 2rem;
+}
+
+.style-card p {
+    font-size: 0.85rem;
+    margin-top: 7px;
+}
+
+.style-number {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.style-arrow {
+    margin-top: 18px;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.vintage {
+    background: var(--vintage-ochre);
+    color: var(--ink-slate);
+}
+
+.retro {
+    background: var(--olive-moss);
+    color: var(--crisp-chalk-white);
+}
+
+.comic {
+    background: var(--comic-vermilion);
+    color: var(--crisp-chalk-white);
+}
+
+.futuristic {
+    background: var(--retro-denim-blue);
+    color: var(--crisp-chalk-white);
+}
+
+
+/* ---------- PHILOSOPHY BANNER ---------- */
+
+.philosophy-banner {
+    padding: 110px 0;
+    background: var(--olive-moss);
+    color: var(--crisp-chalk-white);
+    text-align: center;
+}
+
+.philosophy-content {
+    max-width: 850px;
+}
+
+.philosophy-banner .eyebrow {
+    color: var(--vintage-ochre);
+}
+
+.philosophy-banner h2 {
+    margin-bottom: 25px;
+}
+
+.philosophy-banner h2 span {
+    color: var(--vintage-ochre);
+}
+
+.philosophy-banner p {
+    max-width: 680px;
+    margin: 0 auto 28px;
+}
+
+
+/* ---------- FINAL CALL TO ACTION ---------- */
+
+.final-cta {
+    text-align: center;
+}
+
+.final-cta h2 {
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+
+/* ---------- INNER PAGE HERO ---------- */
+
+.page-hero {
+    padding: 95px 0 65px;
+}
+
+.page-hero h1 {
+    margin-bottom: 20px;
+}
+
+.page-hero p {
+    max-width: 650px;
+    font-size: 1.05rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--comic-vermilion);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+
+/* ---------- ABOUT PAGE ---------- */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-image {
+    background: var(--vintage-ochre);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    min-height: 390px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    object-fit: cover;
+}
+
+.about-copy p {
+    margin: 18px 0;
+}
+
+.about-highlight {
+    background: var(--clay-sand);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.feature-card {
+    background: var(--comic-paper-white);
+    border-radius: var(--card-radius);
+    padding: 28px;
+}
+
+.feature-card > span {
+    color: var(--comic-vermilion);
+    font-weight: 800;
+}
+
+.feature-card h3 {
+    margin: 15px 0 10px;
+}
+
+
+/* ---------- CATALOGUE SEARCH ---------- */
+
+.catalogue-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.catalogue-toolbar input {
+    width: min(320px, 100%);
+    padding: 14px 18px;
+    border: 1px solid rgba(52, 58, 64, 0.25);
+    border-radius: 50px;
+    background: var(--crisp-chalk-white);
+    outline: none;
+}
+
+.catalogue-toolbar input:focus {
+    border-color: var(--comic-vermilion);
+    box-shadow: 0 0 0 3px rgba(227, 75, 53, 0.12);
+}
+
+.no-results {
+    margin-top: 25px;
+    color: var(--warm-walnut);
+}
+
+
+/* ---------- PRODUCT GRID ---------- */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.product-style-tag {
+    display: inline-block;
+    background: var(--vintage-ochre);
+    color: var(--ink-slate);
+    padding: 6px 13px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+
+/* ---------- PRODUCT DETAIL ---------- */
+
+.product-detail-section {
+    padding-top: 55px;
+}
+
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.product-main-image {
+    background: var(--clay-sand);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    min-height: 450px;
+}
+
+.product-main-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: contain;
+}
+
+.product-information h1 {
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    margin: 15px 0;
+}
+
+.product-information > p {
+    margin: 20px 0;
+}
+
+.product-specifications {
+    padding: 20px 0;
+    border-top: 1px solid rgba(52, 58, 64, 0.2);
+    border-bottom: 1px solid rgba(52, 58, 64, 0.2);
+    margin: 25px 0;
+}
+
+.product-specifications h3 {
+    font-size: 1.25rem;
+}
+
+.small-note {
+    font-size: 0.78rem;
+    color: var(--warm-walnut);
+}
+
+.related-section {
+    background: var(--crisp-chalk-white);
+}
+
+
+/* ---------- PHILOSOPHY PAGE ---------- */
+
+.philosophy-page-hero {
+    padding: 110px 0;
+    background: var(--ink-slate);
+    color: var(--comic-paper-white);
+}
+
+.philosophy-page-hero h1 {
+    max-width: 1000px;
+}
+
+.philosophy-page-hero h1 span {
+    color: var(--vintage-ochre);
+}
+
+.philosophy-page-hero p {
+    max-width: 650px;
+    margin-top: 25px;
+}
+
+.philosophy-copy {
+    max-width: 850px;
+}
+
+.philosophy-copy p {
+    margin: 25px 0;
+    font-size: 1.05rem;
+}
+
+.philosophy-highlight {
+    background: var(--vintage-ochre);
+    text-align: center;
+}
+
+.philosophy-highlight h2 {
+    margin-bottom: 30px;
+}
+
+
+/* ---------- CONTACT PAGE ---------- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.contact-card {
+    padding: 35px;
+    background: var(--crisp-chalk-white);
+    border-radius: var(--card-radius);
+    box-shadow: var(--soft-shadow);
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-7px);
+}
+
+.contact-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--vintage-ochre);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.contact-card p {
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+.site-footer {
+    background: var(--ink-slate);
+    color: var(--comic-paper-white);
+    padding: 65px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 50px;
+}
+
+.footer-brand img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.footer-brand h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    max-width: 340px;
+}
+
+.footer-grid h3 {
+    font-family: var(--body-font);
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: var(--vintage-ochre);
+}
+
+.footer-grid > div:not(:first-child) a {
+    display: block;
+    font-size: 0.88rem;
+    margin: 10px 0;
+    transition: 0.2s;
+}
+
+.footer-grid a:hover {
+    color: var(--vintage-ochre);
+    transform: translateX(3px);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+    font-size: 0.78rem;
+}
+
+
+/* ---------- ANIMATIONS ---------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ---------- RESPONSIVE: TABLETS ---------- */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 0.78rem;
+    }
+
+    .hero-grid,
+    .intro-grid,
+    .about-grid,
+    .product-detail-grid {
+        gap: 30px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .style-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ---------- RESPONSIVE: MOBILE ---------- */
+
+@media (max-width: 650px) {
+
+    .container {
+        width: min(100% - 30px, 500px);
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .nav-wrap {
+        min-height: 72px;
+    }
+
+    .brand {
+        font-size: 1.15rem;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--comic-paper-white);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 1px solid rgba(52,58,64,0.15);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-grid,
+    .intro-grid,
+    .about-grid,
+    .product-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 3.6rem;
+    }
+
+    .hero-image {
+        min-height: 310px;
+    }
+
+    .hero-image img {
+        height: 320px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-grid,
+    .product-grid,
+    .feature-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .style-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .style-card {
+        min-height: 220px;
+        padding: 18px;
+    }
+
+    .style-card h3 {
+        font-size: 1.6rem;
+    }
+
+    .page-hero {
+        padding: 65px 0 40px;
+    }
+
+    .philosophy-page-hero {
+        padding: 75px 0;
+    }
+
+    .catalogue-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalogue-toolbar input {
+        width: 100%;
+    }
+
+    .product-main-image,
+    .product-main-image img {
+        min-height: 300px;
+        height: 350px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

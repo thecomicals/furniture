@@ -307,7 +307,8 @@ if (productName) {
 }
 
 
-/* ---------- FADE-IN ANIMATIONS ---------- */
+
+/* ---------- FADE-IN ANIMATIONS — REPLACEMENT ---------- */
 
 const animatedElements = document.querySelectorAll(
     ".section, .category-card, .product-card, .style-card, .contact-card"
@@ -322,7 +323,8 @@ if ("IntersectionObserver" in window) {
             }
         });
     }, {
-        threshold: 0.12
+        threshold: 0.03,
+        rootMargin: "0px 0px 40px 0px"
     });
 
     animatedElements.forEach(element => {
@@ -330,6 +332,7 @@ if ("IntersectionObserver" in window) {
         observer.observe(element);
     });
 }
+
 
 
 /* ---------- CLOSE MOBILE MENU ON LINK CLICK ---------- */
